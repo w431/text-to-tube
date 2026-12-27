@@ -1,10 +1,11 @@
 {
     "compilerOptions": {
         "target": "ES2022",
-        "module": "none",
+        "module": "preserve",
         "types": ["chrome"],
         "strict": true,
         "noEmitOnError": true,
+        "rootDir": "src",
         "outDir": "dist"
     },
     "include": ["src/*.ts"]
