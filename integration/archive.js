@@ -16,6 +16,7 @@ export function unpack(root) {
     });
     assert.deepEqual(entries.sort(), [
         '_locales/ar/messages.json',
+        '_locales/de/messages.json',
         '_locales/en/messages.json',
         'background.js',
         'icon-128.png',
