@@ -1,0 +1,56 @@
+{
+    "appName": {
+        "message": "Text to Tube"
+    },
+    "appDescription": {
+        "message": "Markiere Text und starte per Rechtsklick eine YouTube-Suche in einem neuen Tab. Die aktuelle Seite bleibt geöffnet."
+    },
+    "contextMenuTitle": {
+        "message": "Auf YouTube nach „%s“ suchen"
+    },
+    "settingsTitle": {
+        "message": "Einstellungen"
+    },
+    "backgroundLabel": {
+        "message": "Ergebnisse in einem Tab im Hintergrund öffnen"
+    },
+    "backgroundHint": {
+        "message": "So kannst du während der YouTube-Suche auf der aktuellen Seite weiterlesen."
+    },
+    "resetSettings": {
+        "message": "Auf Standardwerte zurücksetzen"
+    },
+    "savedSettings": {
+        "message": "Auf diesem Gerät gespeichert."
+    },
+    "loadError": {
+        "message": "Die Einstellungen konnten nicht geladen werden. Öffne diese Seite erneut."
+    },
+    "saveError": {
+        "message": "Die Einstellungen konnten nicht gespeichert werden. Versuche es noch einmal."
+    },
+    "searchCommand": {
+        "message": "Auf YouTube nach dem markierten Text suchen"
+    },
+    "shortcutTitle": {
+        "message": "Tastenkombination"
+    },
+    "unassigned": {
+        "message": "Nicht zugewiesen"
+    },
+    "editShortcut": {
+        "message": "Tastenkombinationen in Chrome öffnen"
+    },
+    "shortcutHint": {
+        "message": "Suche nach Text to Tube, klicke auf das Stiftsymbol und drücke die gewünschten Tasten. Mit × entfernst du die Tastenkombination."
+    },
+    "cleanupLabel": {
+        "message": "Markierten Text bereinigen"
+    },
+    "cleanupHint": {
+        "message": "Vor der YouTube-Suche werden überflüssige Leerzeichen entfernt und mehrere Zeilen zu einer zusammengefasst."
+    },
+    "menuPreviewNote": {
+        "message": "Chrome blendet Leerzeichen am Anfang oder Ende der Auswahl im Kontextmenü unter Umständen aus, auch wenn die Bereinigung deaktiviert ist."
+    }
+}

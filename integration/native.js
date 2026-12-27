@@ -80,7 +80,7 @@ async function openMenu(locator) {
         await delay(300);
         const words = readMenu();
         labels = words.map((word) => word.text).join(' ');
-        if (/Inspect|Copy|Reload/i.test(labels)) {
+        if (/Inspect|Copy|Reload|Kopieren|Untersuchen/i.test(labels)) {
             return words.filter((word) => /youtube/i.test(word.text));
         }
     }
@@ -100,7 +100,7 @@ async function settings(context, worker, enabled, language) {
     assert.equal(await page.locator('html').getAttribute('dir'), language === 'ar' ? 'rtl' : 'ltr');
     assert.equal(
         await page.locator('h1').innerText(),
-        language === 'ar' ? 'الإعدادات' : 'Settings',
+        { en: 'Settings', ar: 'الإعدادات', de: 'Einstellungen' }[language],
     );
     assert.equal(await cleanup.isChecked(), !enabled);
     if (!enabled) {
@@ -267,6 +267,26 @@ test('Arabic Chrome loads the Arabic menu title', async (t) => {
             await worker.evaluate(() => chrome.i18n.getMessage('contextMenuTitle')),
             "ابحث في يوتيوب عن '%s'",
         );
+    } finally {
+        await context.close();
+    }
+});
+
+test('German Chrome searches selected text from the localized menu', async (t) => {
+    const root = mkdtempSync(join(tmpdir(), 'german-menu-'));
+    t.after(() => rmSync(root, { recursive: true, force: true, maxRetries: 3 }));
+    const context = await launch(join(root, 'profile'), unpack(root), 'de');
+    try {
+        const worker = await extensionWorker(context);
+        assert.equal(
+            await worker.evaluate(() => chrome.i18n.getMessage('contextMenuTitle')),
+            'Auf YouTube nach „%s“ suchen',
+        );
+        await settings(context, worker, false, 'de');
+        await settings(context, worker, true, 'de');
+        const page = context.pages()[0];
+        await page.goto('https://fixture.test/');
+        await search(context, page, 'Grüße aus Köln');
     } finally {
         await context.close();
     }

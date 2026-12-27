@@ -2,7 +2,7 @@
 
 ![Text to Tube](banner.png)
 
-The lime selection handles frame a play symbol. The mark uses violet `#5938ED`, lime `#DEFF65` and deep violet `#321DA0`. Keep the wordmark in English in both locales. The menu label describes the action in the browser’s language.
+The lime selection handles frame a play symbol. The mark uses violet `#5938ED`, lime `#DEFF65` and deep violet `#321DA0`. Keep the wordmark in English in every locale. The menu label describes the action in the browser’s language.
 
 ## Toolbar contrast
 
@@ -25,7 +25,7 @@ Run `npm run branding` from the project root with Google Chrome installed to reg
 
 ## Suggested Chrome Web Store copy
 
-The localized titles and short descriptions live in [English](../src/_locales/en/messages.json) and [Arabic](../src/_locales/ar/messages.json). Use the existing listing when publishing the update.
+The localized titles and short descriptions live in [English](../src/_locales/en/messages.json), [Arabic](../src/_locales/ar/messages.json) and [German](../src/_locales/de/messages.json). Use the existing listing when publishing the update.
 
 ### English
 
@@ -34,6 +34,14 @@ Reading about a solar eclipse and want to see one? Highlight “solar eclipse”
 You can search for a single word, a phrase, or text in an editable field. The menu appears only when you select text.
 
 Text to Tube sends your selection to YouTube only when you choose the search command. The extension doesn’t store your searches or track your browsing.
+
+### Deutsch
+
+Du liest gerade über eine Sonnenfinsternis und möchtest sehen, wie sie aussieht? Markiere „Sonnenfinsternis“, klicke mit der rechten Maustaste darauf und wähle „Auf YouTube nach ‚Sonnenfinsternis‘ suchen“. Text to Tube öffnet die Suchergebnisse in einem neuen Tab. Der Artikel bleibt geöffnet, damit du an derselben Stelle weiterlesen kannst.
+
+Du kannst einzelne Wörter, ganze Sätze oder Text in einem Eingabefeld markieren. Der Suchbefehl erscheint nur dann im Kontextmenü, wenn du Text markiert hast.
+
+Text to Tube sendet den markierten Text erst an YouTube, wenn du die Suche startest. Die Erweiterung speichert deine Suchanfragen nicht und verfolgt nicht, welche Seiten du besuchst.
 
 ### العربية
 

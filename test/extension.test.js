@@ -26,8 +26,12 @@ test('release metadata, permissions and icon dimensions', () => {
     }
 });
 
+function readMessages(locale) {
+    return JSON.parse(readFileSync(`${output}/_locales/${locale}/messages.json`, 'utf8'));
+}
+
 function load(locale = 'en') {
-    const messages = JSON.parse(readFileSync(`${output}/_locales/${locale}/messages.json`, 'utf8'));
+    const messages = readMessages(locale);
     const menus = [];
     const tabs = [];
     const errors = [];
@@ -89,9 +93,15 @@ function load(locale = 'en') {
     return { chrome, messages, menus, tabs, errors };
 }
 
-for (const locale of ['en', 'ar']) {
+for (const locale of ['en', 'ar', 'de']) {
     test(`creates a localized selection menu on installation (${locale})`, () => {
         const { chrome, messages, menus, errors } = load(locale);
+        const defaults = readMessages(manifest.default_locale);
+        assert.deepEqual(Object.keys(messages).sort(), Object.keys(defaults).sort());
+        for (const [key, { message }] of Object.entries(messages)) {
+            assert.ok(message.trim(), `Empty translation for ${key}`);
+        }
+        assert.equal(messages.appName.message, 'Text to Tube');
         for (const [key, max] of [
             ['name', 75],
             ['description', 132],
@@ -104,7 +114,7 @@ for (const locale of ['en', 'ar']) {
         assert.equal(menus.length, 1);
         assert.equal(menus[0].id, 'searchYouTube');
         assert.equal(menus[0].title, messages.contextMenuTitle.message);
-        assert.match(menus[0].title, /%s/);
+        assert.deepEqual(menus[0].title.match(/%s/g), ['%s']);
         assert.deepEqual([...menus[0].contexts], ['selection']);
         assert.deepEqual(errors, []);
     });
