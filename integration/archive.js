@@ -16,6 +16,7 @@ export function unpack(root) {
     });
     assert.deepEqual(entries.sort(), [
         '_locales/ar/messages.json',
+        '_locales/de/messages.json',
         '_locales/en/messages.json',
         'background.js',
         'icon-128.png',
@@ -23,6 +24,8 @@ export function unpack(root) {
         'icon-32.png',
         'icon-48.png',
         'manifest.json',
+        'options.html',
+        'options.js',
     ]);
     for (const [name, bytes] of Object.entries(files)) {
         assert.deepEqual(Buffer.from(bytes), readFileSync(join('dist', name)), name);

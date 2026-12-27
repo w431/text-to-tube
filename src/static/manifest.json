@@ -1,10 +1,11 @@
 {
     "manifest_version": 3,
-    "version": "2.0.2",
+    "version": "2.1.0",
     "name": "__MSG_appName__",
     "short_name": "Text to Tube",
     "description": "__MSG_appDescription__",
     "action": {
+        "default_title": "__MSG_searchCommand__",
         "default_icon": {
             "16": "icon-16.png",
             "32": "icon-32.png",
@@ -21,6 +22,13 @@
     "background": {
         "service_worker": "background.js"
     },
-    "permissions": ["contextMenus"],
+    "options_page": "options.html",
+    "commands": {
+        "searchYouTube": {
+            "suggested_key": { "default": "Alt+Shift+Y" },
+            "description": "__MSG_searchCommand__"
+        }
+    },
+    "permissions": ["contextMenus", "storage", "activeTab", "scripting"],
     "default_locale": "en"
 }

@@ -1,0 +1,29 @@
+name: Translation
+description: Offer a new language or correct an existing translation.
+body:
+    - type: markdown
+      attributes:
+          value: Some languages already have an [open issue](https://github.com/w431/text-to-tube/issues). If yours does, comment there instead.
+    - type: input
+      id: language
+      attributes:
+          label: Language
+          placeholder: Italian (it)
+      validations:
+          required: true
+    - type: dropdown
+      id: kind
+      attributes:
+          label: What is this about?
+          options:
+              - Adding a new language
+              - Correcting an existing translation
+      validations:
+          required: true
+    - type: textarea
+      id: details
+      attributes:
+          label: Details
+          description: For a correction, give the current wording, your suggestion and the reason. For a new language, say whether you can translate it yourself and how well you know it.
+      validations:
+          required: true

@@ -1,20 +1,30 @@
-![Text to Tube — Search YouTube for Selected Text](branding/banner.png)
+![Text to Tube](branding/banner.png)
 
 # Text to Tube
 
-Highlight text on a webpage, right-click, and choose **Search YouTube for**. The extension opens the results in a new tab. The menu is available in English and Arabic.
+Highlight text on a webpage and click the Text to Tube toolbar icon, or right-click and choose **Search YouTube for**. The extension opens the results in a new tab. The menu and settings are available in English, Arabic and German.
 
 [Install from the Chrome Web Store](https://chromewebstore.google.com/detail/search-youtube-for-select/ljcefbidblfpfiheimehfaibcelaboln)
 
 ![Text to Tube in the right-click menu](branding/screenshot.png)
 
-Previously called **Search YouTube for Selected Text**. The [brand assets](branding/README.md) include the icon source and Chrome Web Store graphics.
+## Keyboard shortcut
+
+Select text and press **Alt+Shift+Y** (**Option+Shift+Y** on Mac). Open `chrome://extensions/shortcuts` and find **Text to Tube** to assign or change the keys with the pencil, or clear them with ×. Options shows the current shortcut. Chrome may leave it unassigned if another command uses those keys.
+
+The toolbar button and shortcut read the main frame on supported pages. Use the right-click menu for selections inside embedded frames.
+
+## Search settings
+
+Right-click the extension icon and choose **Options** to open searches in the background. By default, Chrome switches to the results. **Clean up selected text** is on by default. It turns a selection like “solar” and “eclipse” on separate lines into one search for “solar eclipse”. Chrome formats the right-click preview before you click. Check the results URL to see the exact query. If Chrome blocks selection access, the menu uses the text Chrome provides. Turn cleanup off to preserve the original spacing. Reset restores both defaults and leaves Chrome’s shortcut assignment in place.
 
 ## Privacy and permissions
 
-The extension uses only the `contextMenus` permission. When you choose the menu item, Chrome opens a YouTube search URL containing the selected text. The extension has no analytics, stores no searches, and requests no site access. Searches may appear in your browser or YouTube history. See the [privacy policy](PRIVACY.md).
+The extension uses `contextMenus` for the search command and `storage` to remember your tab and whitespace preferences locally. The toolbar button and shortcut use `activeTab` and `scripting` for temporary access when invoked. When you choose the menu item, click the icon or use the shortcut, Chrome opens a YouTube search URL containing the selected text. The extension has no analytics, stores no searches, and requests no persistent site access. Searches may appear in your browser or YouTube history. See the [privacy policy](PRIVACY.md).
 
 ## Development
+
+See the [product roadmap](ROADMAP.md) for planned releases and individual feature issues. To report a bug, suggest an idea or send a change, start with the [contributing guide](CONTRIBUTING.md).
 
 Use Node.js 24 or newer and npm. Run these commands from the repository root to install the locked dependencies and build the extension.
 
@@ -25,7 +35,7 @@ npm run build
 
 Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select `dist/`. To verify the search, select text such as `C++ & Java` on a webpage and check that YouTube receives the full phrase in a new tab.
 
-The Manifest V3 service worker lives in `src/background.ts`. The build compiles it with strict TypeScript checks and copies the manifest, icons and translations from `src/static/` and `src/_locales/`.
+The Manifest V3 service worker lives in `src/background.ts`. The build compiles it with strict TypeScript checks and copies the manifest, icons and translations from `src/static/` and `src/_locales/`. German uses Chrome’s [`de` locale](https://developer.chrome.com/docs/extensions/reference/api/i18n#locales) for all regions. Chrome falls back to English (`en`) for missing translations.
 
 | Command            | Purpose                                                                                        |
 | ------------------ | ---------------------------------------------------------------------------------------------- |
@@ -41,7 +51,7 @@ With Google Chrome installed, run `npm run test:browser`. This runs the regular 
 
 ### Native menu tests on Linux
 
-After `npm run package`, run the following on Ubuntu. The suite uses the ZIP and compares each file with the current build. Set `CHROME_PATH` to a compatible Chromium executable with extension loading and Arabic language support to skip the browser download.
+After `npm run package`, run the following on Ubuntu. The suite uses the ZIP and compares each file with the current build. Set `CHROME_PATH` to a compatible Chromium executable with extension loading and Arabic and German language support to skip the browser download.
 
 ```sh
 sudo apt-get install -y xvfb xauth xdotool imagemagick tesseract-ocr tesseract-ocr-eng fonts-noto-color-emoji
@@ -51,7 +61,7 @@ npm run test:e2e
 
 Xvfb isolates mouse input and screenshots from the desktop. The test selects text on a local page, opens the native menu, locates the YouTube entry with Tesseract and clicks it with xdotool. It checks the new tab’s search URL and the original tab’s contents. DNS is blocked in the test browser, so the test does not depend on live YouTube results.
 
-The suite also checks that the menu stays hidden without a selection, appears once after a simulated version upgrade, and works in an editable field after the service worker stops. It reopens the same profile with the unpacked extension and checks Arabic translations in a separate browser session.
+The suite also checks that the menu stays hidden without a selection, appears once after a simulated version upgrade, and works in an editable field after the service worker stops. It reopens the same profile with the unpacked extension, then checks Arabic and German translations in separate browser sessions and runs a German right-click search.
 
 GitHub Actions runs these checks on pull requests and pushes to `develop` and `master`. Dependabot checks npm dependencies and GitHub Actions weekly. It groups minor and patch updates for development dependencies.
 
@@ -63,6 +73,10 @@ For local testing, use `dist/` directly. You only need the ZIP when preparing a 
 2. Run `npm run package` to check the project and create `text-to-tube-<version>.zip` locally, or use `npm run test:browser` to also test it in Chrome.
 3. After merging, push a tag in the form `v<version>` on the release commit. GitHub Actions verifies the tag against the package version, reruns the browser checks, and publishes a GitHub release with the tested ZIP attached.
 4. To publish to Chrome users, upload that ZIP to the existing extension in the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole). This step is manual.
+
+## Brand assets
+
+The [branding kit](branding/README.md) includes the original SVG logo, extension icons, and Chrome Web Store graphics and screenshots.
 
 ## License
 

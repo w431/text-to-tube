@@ -1,11 +1,56 @@
 {
     "appName": {
-        "message": "Text to Tube — Search YouTube for Selected Text"
+        "message": "Text to Tube"
     },
     "appDescription": {
         "message": "Highlight text, right-click, and search YouTube in a new tab without losing your place."
     },
     "contextMenuTitle": {
         "message": "Search YouTube for '%s'"
+    },
+    "settingsTitle": {
+        "message": "Settings"
+    },
+    "backgroundLabel": {
+        "message": "Open results in a background tab"
+    },
+    "backgroundHint": {
+        "message": "Keep reading on the current page when you search YouTube."
+    },
+    "resetSettings": {
+        "message": "Reset to defaults"
+    },
+    "savedSettings": {
+        "message": "Saved on this device."
+    },
+    "loadError": {
+        "message": "Couldn’t load settings. Reopen this page to try again."
+    },
+    "saveError": {
+        "message": "Couldn’t save settings. Try again."
+    },
+    "searchCommand": {
+        "message": "Search YouTube for selected text"
+    },
+    "shortcutTitle": {
+        "message": "Keyboard shortcut"
+    },
+    "unassigned": {
+        "message": "Unassigned"
+    },
+    "editShortcut": {
+        "message": "Open Chrome shortcuts"
+    },
+    "shortcutHint": {
+        "message": "Find Text to Tube, then click the pencil and press your preferred keys. Use × to clear the shortcut."
+    },
+    "cleanupLabel": {
+        "message": "Clean up selected text"
+    },
+    "cleanupHint": {
+        "message": "Remove extra spaces and turn multiple lines into one before searching YouTube."
+    },
+    "menuPreviewNote": {
+        "message": "Chrome may hide spaces at the start or end of your selection in the right-click menu, even when cleanup is off."
     }
 }
