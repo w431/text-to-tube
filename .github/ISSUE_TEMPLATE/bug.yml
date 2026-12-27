@@ -1,0 +1,56 @@
+name: Bug report
+description: Something in the extension does not work as expected.
+body:
+    - type: markdown
+      attributes:
+          value: Issues are public. Replace any private text or page address with an example before you post.
+    - type: textarea
+      id: what-happened
+      attributes:
+          label: What happened?
+          description: Include what you expected instead. Screenshots help.
+      validations:
+          required: true
+    - type: textarea
+      id: steps
+      attributes:
+          label: Steps to reproduce
+          placeholder: |
+              1. Open a page and select "C++ & Java"
+              2. Right-click and choose the YouTube search command
+              3. ...
+      validations:
+          required: true
+    - type: dropdown
+      id: entry-point
+      attributes:
+          label: Where does it happen?
+          multiple: true
+          options:
+              - Right-click menu
+              - Toolbar icon
+              - Keyboard shortcut
+              - Settings page
+              - Somewhere else
+      validations:
+          required: true
+    - type: input
+      id: extension-version
+      attributes:
+          label: Extension version
+          description: Open chrome://extensions and choose Details under Text to Tube.
+          placeholder: 2.0.2
+      validations:
+          required: true
+    - type: input
+      id: browser
+      attributes:
+          label: Browser version and operating system
+          description: The browser version is at the top of chrome://version.
+      validations:
+          required: true
+    - type: input
+      id: language
+      attributes:
+          label: Browser language
+          description: Helpful if the problem is with the wording or layout.
