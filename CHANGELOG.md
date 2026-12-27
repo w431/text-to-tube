@@ -7,6 +7,7 @@
 - Search selected text with a toolbar click or a configurable shortcut. Both use activeTab and scripting on demand.
 
 - Add English and Arabic options to open results in the background. The new storage permission saves the tab preferences locally.
+- Add German translations for the search menu and settings.
 
 ## 2.0.2 — Introducing Text to Tube (2026-12-25)
 
