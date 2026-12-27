@@ -1,0 +1,20 @@
+name: Feature idea
+description: Suggest an improvement to the extension.
+body:
+    - type: markdown
+      attributes:
+          value: Check the [roadmap](https://github.com/w431/text-to-tube/blob/develop/ROADMAP.md) first. If your idea is already there, comment on its issue instead.
+    - type: textarea
+      id: problem
+      attributes:
+          label: What are you trying to do?
+          description: Describe the situation where the extension falls short today.
+      validations:
+          required: true
+    - type: textarea
+      id: idea
+      attributes:
+          label: What would help?
+          description: The default stays one simple menu command, so say whether this could be an optional setting.
+      validations:
+          required: true
