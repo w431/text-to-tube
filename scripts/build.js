@@ -3,7 +3,7 @@ import { cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 function build(output) {
-    const tsc = fileURLToPath(import.meta.resolve('typescript/bin/tsc'));
+    const tsc = fileURLToPath(new URL('../node_modules/typescript/bin/tsc', import.meta.url));
     execFileSync(process.execPath, [tsc, '--outDir', output], { stdio: 'inherit' });
     cpSync('src/static', output, { recursive: true });
     cpSync('src/_locales', `${output}/_locales`, { recursive: true });

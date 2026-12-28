@@ -35,7 +35,7 @@ Run tests through `npm test`. Running `node --test` directly reads whatever is i
 
 ## Constraints
 
-- Source files compile as classic scripts (`"module": "none"`). Do not add `import` or `export`. Top-level names in `background.ts` and `options.ts` share one TypeScript scope and must not collide.
+- Source files compile as classic scripts. Do not add `import` or `export`, which would turn them into modules. Top-level names in `background.ts` and `options.ts` share one TypeScript scope and must not collide.
 - `searchYouTube` must stay a global function: `integration/chrome.js` calls it through `globalThis`.
 - `selectedText` is serialized and injected into the page, so it cannot reference anything outside its own body. It must never return password field contents.
 - Tests pin the exact permission list, the absence of host permissions, and the exact files in the ZIP (`integration/archive.js`). Update them when adding a permission, shipped file or locale.
