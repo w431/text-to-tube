@@ -21,8 +21,11 @@ Someone reading about fingerstyle guitar could select the phrase and choose **Fi
 - [Add optional search presets to the selection menu (#9)](https://github.com/w431/text-to-tube/issues/9)
 - [Let people create custom YouTube search templates (#10)](https://github.com/w431/text-to-tube/issues/10)
 - [Offer YouTube Music as an optional search destination (#11)](https://github.com/w431/text-to-tube/issues/11)
+- [Offer an optional Ask AI command for finding videos (#33)](https://github.com/w431/text-to-tube/issues/33)
 
 Explore Shorts filtering before offering it as a destination. Adding “shorts” to a query alone does not guarantee Shorts-only results.
+
+Test which AI services accept a question in a link before building Ask AI. Keep it off by default and about finding YouTube videos.
 
 ## v2.3 · Internationalization
 
